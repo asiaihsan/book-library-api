@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: book-library-api
+    ports:
+      - "8000:8000"
+    # Each of your files is mounted into the container one by one, so edits
+    # show up without rebuilding: re-run the tests or refresh the browser.
+    # (Whole folders aren't mounted: a mounted folder hides the files Laravel
+    # itself keeps there, such as routes/web.php or tests/TestCase.php.)
+    # After adding a NEW file, add a line here or run: docker compose build
+    volumes:
+      - ./app/Http/Controllers/Api/AuthController.php:/app/app/Http/Controllers/Api/AuthController.php
+      - ./app/Http/Controllers/Api/AuthorController.php:/app/app/Http/Controllers/Api/AuthorController.php
+      - ./app/Http/Controllers/Api/BookController.php:/app/app/Http/Controllers/Api/BookController.php
+      - ./app/Http/Middleware/ForceJsonResponse.php:/app/app/Http/Middleware/ForceJsonResponse.php
+      - ./app/Http/Requests/Auth/LoginRequest.php:/app/app/Http/Requests/Auth/LoginRequest.php
+      - ./app/Http/Requests/Auth/RegisterRequest.php:/app/app/Http/Requests/Auth/RegisterRequest.php
+      - ./app/Http/Requests/Author/StoreAuthorRequest.php:/app/app/Http/Requests/Author/StoreAuthorRequest.php
+      - ./app/Http/Requests/Author/UpdateAuthorRequest.php:/app/app/Http/Requests/Author/UpdateAuthorRequest.php
+      - ./app/Http/Requests/Book/IndexBookRequest.php:/app/app/Http/Requests/Book/IndexBookRequest.php
+      - ./app/Http/Requests/Book/StoreBookRequest.php:/app/app/Http/Requests/Book/StoreBookRequest.php
+      - ./app/Http/Requests/Book/UpdateBookRequest.php:/app/app/Http/Requests/Book/UpdateBookRequest.php
+      - ./app/Http/Resources/AuthorResource.php:/app/app/Http/Resources/AuthorResource.php
+      - ./app/Http/Resources/BookResource.php:/app/app/Http/Resources/BookResource.php
+      - ./app/Http/Resources/UserResource.php:/app/app/Http/Resources/UserResource.php
+      - ./app/Models/Author.php:/app/app/Models/Author.php
+      - ./app/Models/Book.php:/app/app/Models/Book.php
+      - ./app/Models/User.php:/app/app/Models/User.php
+      - ./app/Policies/BookPolicy.php:/app/app/Policies/BookPolicy.php
+      - ./app/Providers/AppServiceProvider.php:/app/app/Providers/AppServiceProvider.php
+      - ./bootstrap/app.php:/app/bootstrap/app.php
+      - ./config/library.php:/app/config/library.php
+      - ./database/factories/AuthorFactory.php:/app/database/factories/AuthorFactory.php
+      - ./database/factories/BookFactory.php:/app/database/factories/BookFactory.php
+      - ./database/migrations/2026_11_24_000001_create_authors_table.php:/app/database/migrations/2026_11_24_000001_create_authors_table.php
+      - ./database/migrations/2026_11_24_000002_create_books_table.php:/app/database/migrations/2026_11_24_000002_create_books_table.php
+      - ./database/seeders/DatabaseSeeder.php:/app/database/seeders/DatabaseSeeder.php
+      - ./phpunit.xml:/app/phpunit.xml
+      - ./routes/api.php:/app/routes/api.php
+      - ./tests/Feature/ApiDocsTest.php:/app/tests/Feature/ApiDocsTest.php
+      - ./tests/Feature/AuthApiTest.php:/app/tests/Feature/AuthApiTest.php
+      - ./tests/Feature/BookApiTest.php:/app/tests/Feature/BookApiTest.php
